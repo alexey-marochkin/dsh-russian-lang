@@ -5,4 +5,4 @@
 # увидел пакет и отдал его странице.
 - insert:
     - id: dsh-russian-lang
-      name: '@goodandready/dsh-russian-lang'
+      name: '@devos-dsh/dsh-russian-lang'

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs'
 import path from 'node:path'
+import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -27,6 +28,7 @@ dsh-i18n (v${getPkgVersion()}) — Инструмент локализации �
   dsh-i18n <команда> [опции]
 
 Команды:
+  compat-log [файл]            Показать журнал dsh-plugin-compat-sync по-русски (по умолчанию — профиль desktop)
   extract <каталог>            Извлечь ключи локализации (t('...'), translate('...')) из исходников
   validate <файл.json>         Проверить файл словаря на синтаксис, плейсхолдеры и глоссарий
   scaffold <имя-плагина>       Создать структуру и стартовый шаблон локализации для плагина
@@ -471,7 +473,16 @@ if (args.includes('-v') || args.includes('--version')) {
 }
 
 const command = args[0]
-if (command === 'extract') {
+if (command === 'compat-log') {
+  const file = args[1] || path.join(process.env.DSH_HOME || path.join(homedir(), '.dsh'), 'profiles', 'desktop', '.compat-sync', 'activity.log')
+  try {
+    const { translateCompatLog } = await import('../lib/compat-log.js')
+    process.stdout.write(translateCompatLog(fs.readFileSync(file, 'utf8')))
+  } catch (error) {
+    console.error('Не удалось прочитать журнал синхронизации:', error.message)
+    process.exitCode = 1
+  }
+} else if (command === 'extract') {
   const target = args[1] || '.'
   let ns = 'common'
   let out = null

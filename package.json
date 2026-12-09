@@ -1,5 +1,5 @@
 {
-  "name": "@goodandready/dsh-russian-lang",
+  "name": "@devos-dsh/dsh-russian-lang",
   "version": "0.4.48",
   "description": "Полная русская локализация DeepSeek Harness (DSH): ядро v0.2.3-alpha.4 + 92 плагина экосистемы, 13,055 -> 24,817 UI keys, 100% покрытие, естественный русский язык",
   "type": "module",
@@ -31,6 +31,7 @@
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
+    "icon.svg",
     "lib",
     "!lib/client.template.js",
     "!lib/locales/plugins-en",
@@ -105,11 +106,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooDAnDReaDY/dsh-russian-lang.git"
+    "url": "git+https://github.com/alexey-marochkin/dsh-russian-lang.git"
   },
-  "homepage": "https://github.com/GooDAnDReaDY/dsh-russian-lang#readme",
+  "homepage": "https://devos.aicent.ru/dsh-plugins/dsh-russian-lang/",
   "bugs": {
-    "url": "https://github.com/GooDAnDReaDY/dsh-russian-lang/issues"
+    "url": "https://github.com/alexey-marochkin/dsh-russian-lang/issues"
   },
   "bin": {
     "dsh-i18n": "./bin/dsh-i18n.mjs"
@@ -137,5 +138,9 @@
     "zod": "^4.6.7",
     "fast-uri": "^4.2.3"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public"
+  }
 }
