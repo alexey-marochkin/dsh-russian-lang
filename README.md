@@ -1,11 +1,11 @@
-# 📦 @goodandready/dsh-russian-lang
+# 📦 @devos-dsh/dsh-russian-lang
 
 <div align="center">
 
-<h3>Полная русская локализация, умная типографика и исправление раскладки клавиатуры для DeepSeek Harness</h3>
+<h3>Полная русская локализация, умная типографика и исправление раскладки клавиатуры для DeepSeek Harness (форк Developer OS)</h3>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@goodandready/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.48-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@devos-dsh/dsh-russian-lang"><img src="https://img.shields.io/badge/npm-v0.4.48-6366f1.svg?style=for-the-badge&labelColor=1e1b4b" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981.svg?style=for-the-badge&color=10b981&labelColor=064e3b" alt="license"></a>
   <a href="https://github.com/topics/dsh-plugin"><img src="https://img.shields.io/badge/DSH-Plugin-8b5cf6.svg?style=for-the-badge&labelColor=2e1065" alt="DSH Plugin"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-22%2B-f59e0b.svg?style=for-the-badge&labelColor=451a03" alt="Node version"></a>
@@ -171,9 +171,19 @@ graph LR
 
 ## 📦 Установка
 
+### Через CLI (npm)
+
 ```bash
-dsh plugin --profile web add @goodandready/dsh-russian-lang
+dsh plugin --profile desktop add @devos-dsh/dsh-russian-lang
+# или для веб-профиля:
+dsh plugin --profile web add @devos-dsh/dsh-russian-lang
 ```
+
+### Через каталог Developer OS
+
+- **DSH Discover**: добавьте источник `https://devos.aicent.ru/dsh-plugins/index.json` и установите **Русская локализация DSH** (`@devos-dsh/dsh-russian-lang`).
+- **dshmarket**: подключите витрину `https://devos.aicent.ru/dsh-plugins/dshmarket.json`.
+- **Страница плагина**: `https://devos.aicent.ru/dsh-plugins/dsh-russian-lang/`
 
 После установки откройте веб-интерфейс, перейдите в **Настройки → Общие → Язык**, выберите **«Русский»** и обновите страницу.
 
@@ -181,7 +191,7 @@ dsh plugin --profile web add @goodandready/dsh-russian-lang
 
 ## 💻 Русский CLI для DSH Desktop (Windows)
 
-Перевод CLI подключается отдельно от веб-интерфейса. Выполните в PowerShell (из корня установленного пакета `@goodandready/dsh-russian-lang` или клонированного репозитория):
+Перевод CLI подключается отдельно от веб-интерфейса. Выполните в PowerShell (из корня установленного пакета `@devos-dsh/dsh-russian-lang` или клонированного репозитория):
 
 ```powershell
 .\bin\install-cli-ru.ps1
