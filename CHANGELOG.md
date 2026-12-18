@@ -1,3 +1,41 @@
+## [0.4.54] - 2026-12-14
+
+### Added & Updated
+- **Локализация и совместимость с DSH `v0.3.0-rc.2` и обновлёнными плагинами экосистемы (Gitea #696, PR #697)**:
+  - **Ядро `v0.3.0-rc.2`**: переведены 11 новых ключей и актуализированы строки в `cuaPermissions` (`ru/22-cua-permissions.json`, итого `5 946` ключей ядра), добавлена отметка `dshReleases["0.3.0-rc.2"] = "compatible"` в `package.json`.
+  - **Обновлённые плагины**: переведены и актуализированы `dsh-subscriptions` (`0.9.17`, +142 ключа из lazy-чанка `client.en.js`), `panel.commandcode` & `settings.commandcode` (`0.20.2`, +123 ключа и обновления), `dsh-image-gen` (`0.12.47`, +95 ключей), `dsh-tts` (`0.4.49`, +71 ключ), `dsh-voice` (`0.10.6`, +55 ключей), `settings.subagentDirector` (`0.11.0`, +49 ключей), `dsh-goal` (`0.2.51`, +45 ключей), `settings.ourFreeModel` (`3.1.0`, +31 ключ), `dsh-context` (`0.95.0`, +30 ключей и обновления ленты контекста), `dsh-market` (`1.88.2`, +13 ключей и обновления), `dsh-usage-guard` (`0.1.22`, +2 ключа), `dsh-skill-hub` (`0.3.41`, `{max}`/`{count}` фиксы), `ego-browser` (`0.17.1`, `sectionNav`), а также изменения EN-строк в `dsh-cost-meter`, `betterSidebar`, `@goodandready/dsh-dsml-artifact-guard`, `settings.opencode`, `settings.pluginConsole`, `skills-manager` и `dsh-kanban`.
+  - **Метрики, бейджи и баннер**: `supported-inventory.json` обновлён под актуальные версии 51 пакета в профиле `web` (`27 714` ключей UI, `195` пространств имён, `100%` покрытие), обновлены бейджи в `README.md`/`README.ru.md`/`README.zh.md` (`DSH-v0.3.0--rc.2+`, `27714`, `npm-v0.4.54`) и баннер `media/banner.jpg` (`DSH v0.3.0-RC.2 · 27 714 КЛЮЧЕЙ`).
+
+## 0.4.53 (2026-12-14)
+
+- Fix: `engines.dsh` ? ??? DSH peer-????????? ???????? ????? arm `>=0.3.0-alpha.1 <0.4.0-0`; ????????? ?? DSH 0.3.0-rc.2 ?????? ?? ??????? ?? ????????????????? ??????????.
+
+## 0.4.52 (2026-12-14)
+
+- Fix: баннер перенесён из `docs/media/banner.jpg` в `media/banner.jpg`; ссылки в README.md/README.ru.md обновлены, `docs/` целиком исключён из публичного GitHub-дерева (`scripts/publish-github.sh`, `docs/design/DESIGN.md`) (#692).
+- Docs: в `index.md` зафиксировано, что `upstream/core-en.json` и `upstream/report.md` — версионируемые снимки ядра, обновляются штатным report и коммитятся; снимок соответствует DSH v0.3.0-alpha.1 (#693).
+
+## [0.4.51] - 2026-12-12
+
+### Added
+- **Полная поддержка и локализация DSH `v0.3.0-alpha.1` (Gitea #688, PR #689)**:
+  - Переведены **8 новых пространств имён ядра** (`appCast`, `execHost`, `inspectorLauncher`, `inspectorSettings`, `remoteDevices`, `sidebarSourcePreview`, `slotInspector`, `timeline`) и добавлены переводы всех новых/обновлённых ключей в `approval`, `connectors`, `cuaPermissions`, `deepseekChatImport`, `forgePanel` (плейсхолдеры `{forge}`/`{noun}`), `inspectorPanel`, `job`, `open-in-app`, `reference`, `remoteConnection`, `schedule.catalog`, `schedule.manager`, `sessionPanel`, `settings.agentPreset`, `settings.models`, `sidebarImage`, `sidebarPdf`, `sidebarTerminal`, `subagent`, `conversation`, `deliverables`, `liveshare`, `pluginManager`, `pluginMarket`, `settings.*` (`ru/26-030a1-new.json`, итого `5 935` ключей ядра / `25 617` ключей UI при сохранении совместимости с `0.2.x`).
+  - Исправлены ошибки машинного перевода и нарушения глоссария во встроенных `ru`-словарях `0.3.0-alpha.1` (`schedule.catalog`/`schedule.manager`: `Солнце` → `Вс`, `второй` → `сек.`, `Срок оплаты сейчас` → `Сейчас`, `по адресу {time}` → `в {time}`; `timeline`: `Требует внимания` → `Ответ получен, состояние не изменилось`; `рабочее пространство`/`сеанс` → `рабочая область`/`сессия`).
+  - Расширены `engines.dsh`, `dsh.compatibility.dsh` и `@deepseek-ai/dsh-*` до `<0.4.0`, `peerDependencies` под `cordis` `4.2.x`, `schemastery` `3.20.x` и `react` `^18.2.0 || ^19.0.0`, добавлен `dshReleases["0.3.0-alpha.1"] = "compatible"`.
+  - Проверена runtime-совместимость с `@deepseek-ai/dsh-app-boot@0.3.0-alpha.1`, `cordis@4.2.0-alpha.4`, `schemastery@3.20.0-alpha.4`, `webServer` и React 19; обновлён баннер `docs/media/banner.jpg` (`DSH v0.3.0-ALPHA.1 · 25 617 КЛЮЧЕЙ`), улучшен `extract-dicts.py` и добавлен тест `test/test_dsh_030a1.mjs`.
+
+## [0.4.50] - 2026-12-11
+
+### Fixed
+- **`@michengai/dsh-automation` (GH-59, Gitea #685, PR #686)**: добавлен DOM-перевод 29 захардкоженных китайских строк из host/инструментов плагина (`zh-refs/103-dsh-automation.zh.json`, `ru-plugins/103-dsh-automation.json`, `dsh-automation` в `ecosystem-plugins.json`), включая текст запроса подтверждения `此操作会创建或扩大无人值守的未来工作。请核对任务说明、计划、工作区和权限边界。` → `Эта операция создаст или расширит будущую автоматическую работу. Пожалуйста, ознакомьтесь с описанием задачи, планом, рабочей областью и границами полномочий.`, второе предупреждение при удалении, подписи вызовов `presentCall` и сообщения об ошибках; добавлен регрессионный тест `test/test_automation_gh59.mjs`.
+
+## [0.4.49] - 2026-12-11
+
+### Fixed
+- **`@goodandready/dsh-shadow-auditor` (GH-58, Gitea #682, PR #683)**: переведены 47 ключей с непереведённым китайским текстом в `ru-plugins/39-shadow-auditor.json` (`dsh-shadow-auditor`), включая `subtitle` (`Антиутечка ключей · перехват опасных команд · шлюз расхождений кода`, устранена смешанная DOM-строка `密钥防泄漏、高危Команда拦截与代码差异网关`), `title`, `enableSast*`, `sec.*`, `headerShield*`, `secretBlockCritical*`, `shellGuard.*`, `shield.*` и др.
+- Восстановлены оригинальные 76 английских строк `dictionaries.en` в `plugins-en.json['dsh-shadow-auditor']`.
+- Добавлена защита `lint_no_cjk` в `tools/lint_translations.py` и регрессионный тест `test/test_shadow_auditor_gh58.mjs`.
+
 ## [0.4.48] - 2026-12-09
 
 ### Added
