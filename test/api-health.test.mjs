@@ -71,6 +71,8 @@ test('inspectDevosApiHealth: фиксирует частичную деград�
 })
 
 test('registerApiHealthInspector: регистрирует слэш-команду /api-check и записывает самоотчёт', async () => {
+  const prevProfileDir = process.env.DSH_PROFILE_DIR
+  process.env.DSH_PROFILE_DIR = 'D:\\__nonexistent_test_profile__'
   delete globalThis[DEVOS_API_HEALTH_KEY]
   const registered = new Map()
   const mockCtx = {
@@ -100,5 +102,7 @@ test('registerApiHealthInspector: регистрирует слэш-команд
     assert.match(res.text, /@devos-dsh\/dsh-mermaid/)
   } finally {
     dispose()
+    if (prevProfileDir === undefined) delete process.env.DSH_PROFILE_DIR
+    else process.env.DSH_PROFILE_DIR = prevProfileDir
   }
 })
